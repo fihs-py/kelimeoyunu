@@ -32,6 +32,13 @@ function apiErrorMessage(code) {
     return messages[code] || "Hata!";
 }
 
+function showWordError(word, message) {
+    const displayedWord = word.length > 80
+        ? `${word.slice(0, 77)}...`
+        : word;
+    result.textContent = `"${displayedWord}": ${message}`;
+}
+
 async function getApiBaseUrl() {
     const configUrl = new URL("api-url.json", document.baseURI);
     configUrl.searchParams.set("v", String(Date.now()));
@@ -98,7 +105,7 @@ function pointsForSimilarity(similarity) {
     if (similarity > 90) return 5;
     if (similarity >= 80) return 4;
     if (similarity >= 70) return 3;
-    if (similarity >= 60) return 2;
+    if (similarity >= 60) return 1;
     return 0;
 }
 
@@ -173,12 +180,12 @@ async function whenClick() {
     if (!input) return;
 
     if (!isValidWord(input)) {
-        result.textContent = "Geçerli bir kelime gir!";
+        showWordError(input, "Geçerli, en az 3 harfli bir kelime gir.");
         return;
     }
 
     if (usedWords.has(key)) {
-        result.textContent = "Bu kelime zaten kullanıldı!";
+        showWordError(input, "Bu kelime zaten kullanıldı!");
         return;
     }
 
@@ -188,7 +195,7 @@ async function whenClick() {
         // Validate the player's word before calculating its score.
         const data = await similarWord(input);
         if (data.error) {
-            result.textContent = apiErrorMessage(data.error);
+            showWordError(input, apiErrorMessage(data.error));
             return;
         }
 
@@ -198,7 +205,7 @@ async function whenClick() {
             : null;
 
         if (previousWord && similarity === null) {
-            result.textContent = "Kelime sözlükte bulunamadı!";
+            showWordError(input, "Kelime sözlükte bulunamadı!");
             return;
         }
 
@@ -210,14 +217,12 @@ async function whenClick() {
         );
 
         if (!available.length) {
-            result.textContent = "Yeni kelime kalmadı!";
+            showWordError(input, "Bu kelime için yeni öneri kalmadı!");
             return;
         }
 
-        // Keep some variety while staying within the easiest suggestions.
-        const easyCandidates = available.slice(0, 3);
-        const answer = easyCandidates[
-            Math.floor(Math.random() * easyCandidates.length)
+        const answer = available[
+            Math.floor(Math.random() * available.length)
         ];
 
         // Save used words
@@ -236,7 +241,7 @@ async function whenClick() {
         inputBox.value = "";
 
     } catch (e) {
-        result.textContent = `Hata: ${e.message}`;
+        showWordError(input, `Hata: ${e.message}`);
         console.error(e);
 
     } finally {
