@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelime Oyunu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Metin Giriniz</h1>
+    <div id="player">
+        <h3>Kelime Giriniz:</h3>
+        <input id="inp">
+        <button type="button" onclick="whenClick()">Gir!</button>
+    </div>
+    <div id="stats" aria-label="Oyun istatistikleri">
+        <div class="stat">
+            <h3>Puan</h3>
+            <div class="score-value">
+                <p id="score">0</p>
+                <span id="score-gain" aria-hidden="true"></span>
+            </div>
+        </div>
+    </div>
+    <div id="comp">
+        <h3>Bilgisayarın Cevabı:</h3>
+        <p id="res"></p>   
+        <p id="ipucu">İpucu: Bilgisayarın kelimesinin üzerine tıklayarak Türk Dil Kurumunda arayabilirsin!</p>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
