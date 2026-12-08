@@ -4,8 +4,6 @@ const result = document.getElementById("res");
 const scoreDisplay = document.getElementById("score");
 const scoreGainDisplay = document.getElementById("score-gain");
 
-const API = "https://pools-congratulations-treatments-kennedy.trycloudflare.com";
-
 const usedWords = new Set();
 let previousWord = null;
 let isProcessing = false;
@@ -34,8 +32,31 @@ function apiErrorMessage(code) {
     return messages[code] || "Hata!";
 }
 
-async function requestJson(url, fallbackMessage) {
-    const response = await fetch(url);
+async function getApiBaseUrl() {
+    const configUrl = new URL("api-url.json", document.baseURI);
+    configUrl.searchParams.set("v", String(Date.now()));
+    const response = await fetch(configUrl, { cache: "no-store" });
+
+    if (!response.ok) {
+        throw Error("API adresi alınamadı. Lütfen biraz bekleyip tekrar dene.");
+    }
+
+    const config = await response.json();
+    if (typeof config.apiUrl !== "string" || !config.apiUrl.trim()) {
+        throw Error("API adresi henüz ayarlanmamış.");
+    }
+
+    const apiUrl = new URL(config.apiUrl);
+    if (apiUrl.protocol !== "https:" || apiUrl.username || apiUrl.password) {
+        throw Error("API adresi güvenli bir HTTPS adresi olmalı.");
+    }
+
+    return apiUrl.origin;
+}
+
+async function requestJson(path, fallbackMessage) {
+    const apiBaseUrl = await getApiBaseUrl();
+    const response = await fetch(`${apiBaseUrl}${path}`);
     const data = await response.json();
 
     if (!response.ok) {
@@ -52,7 +73,7 @@ async function requestJson(url, fallbackMessage) {
 // Get similar words
 async function similarWord(word) {
     return requestJson(
-        `${API}/similar?word=${encodeURIComponent(word)}`,
+        `/similar?word=${encodeURIComponent(word)}`,
         "Server error"
     );
 }
@@ -60,7 +81,7 @@ async function similarWord(word) {
 // Calculate similarity
 async function getSimilarity(a, b) {
     const data = await requestJson(
-        `${API}/similarity?word1=${encodeURIComponent(a)}&word2=${encodeURIComponent(b)}`,
+        `/similarity?word1=${encodeURIComponent(a)}&word2=${encodeURIComponent(b)}`,
         "Similarity error"
     );
     const raw = data.similarity;
