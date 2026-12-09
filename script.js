@@ -25,7 +25,7 @@ function apiErrorMessage(code) {
         blocked_word: "Bu kelime oyunda kullanılamaz.",
         invalid_word: "Sözlükte bulunan, en az 3 harfli bir kelime gir.",
         not_in_vocabulary: "Bu kelime oyun sözlüğünde bulunamadı.",
-        no_easy_suggestions: "Bu kelime için kolay ve benzer bir öneri bulamadım.",
+        no_suggestions: "Bu kelime için benzer bir öneri bulamadım.",
         rate_limited: "Çok hızlı istek gönderildi. Lütfen biraz bekle."
     };
 
