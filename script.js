@@ -221,8 +221,17 @@ async function whenClick() {
             return;
         }
 
-        const answer = available[
-            Math.floor(Math.random() * available.length)
+        const commonWords = new Set((data.common || []).map(normalize));
+        const candidateGroups = [
+            available.filter(word => commonWords.has(normalize(word))),
+            available.filter(word => !commonWords.has(normalize(word)))
+        ];
+        const preferredGroup = Math.random() < 0.5 ? 0 : 1;
+        const answerPool = candidateGroups[preferredGroup].length
+            ? candidateGroups[preferredGroup]
+            : candidateGroups[1 - preferredGroup];
+        const answer = answerPool[
+            Math.floor(Math.random() * answerPool.length)
         ];
 
         // Save used words
