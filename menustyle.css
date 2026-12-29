@@ -25,7 +25,8 @@ body::before {
         transparent 1.2px
     );
     background-size: 18px 18px;
-    transform: rotate(45deg);
+    transform: translate(var(--dot-offset-x, 0px), var(--dot-offset-y, 0px)) rotate(45deg);
+    transition: transform 140ms ease-out;
     z-index: -1;
     pointer-events: none;
 }
