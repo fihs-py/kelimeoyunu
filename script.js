@@ -37,6 +37,13 @@ function showWordError(word, message) {
         ? `${word.slice(0, 77)}...`
         : word;
     result.textContent = `"${displayedWord}": ${message}`;
+    animateResultChange();
+}
+
+function animateResultChange() {
+    result.classList.remove("result-change");
+    void result.offsetWidth;
+    result.classList.add("result-change");
 }
 
 async function getApiBaseUrl() {
@@ -168,6 +175,7 @@ function showComputerAnswer(word) {
     link.textContent = word;
     link.setAttribute("aria-label", `${word} kelimesini TDK'de ara`);
     result.replaceChildren(link);
+    animateResultChange();
 }
 
 // Main game function

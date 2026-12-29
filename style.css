@@ -6,10 +6,9 @@
 
 body {
     margin: 0;
+    min-height: 100vh;
     padding: 24px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(140px, 180px) minmax(0, 1fr);
-    gap: 24px;
+    box-sizing: border-box;
     font-family: "Patrick Hand", cursive;
     background-color: #f7eee2;
     position: relative;
@@ -31,97 +30,205 @@ body::before {
     pointer-events: none;
 }
 
-h1 {
-    grid-column: 1 / -1;
+.game-header {
+    width: min(1120px, 100%);
+    margin: 0 auto 24px;
+    display: grid;
+    grid-template-columns: 120px 1fr 120px;
+    align-items: center;
     text-align: center;
-    color: #f3b250;
-    font-size: 4.5em;
-    margin: 0;
 }
-h3 {
+
+.game-header h1 {
+    color: #f3b250;
+    font-size: clamp(2.8em, 7vw, 4.5em);
+    margin: 0;
+    animation: rise-in 500ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
+}
+
+.eyebrow {
+    margin: 0 0 2px;
     color: #d68409;
-    font-size: 2em;
-    margin: 0px;
-    margin: 10px;
+    font-size: 1.05em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.back-link,
+.turn-badge {
+    color: #725e4b;
+    text-decoration: none;
+    font-size: 1.05em;
+}
+
+.back-link {
+    justify-self: start;
+    padding: 8px 12px;
+    border: 2px solid #d7b38a;
+    border-radius: 10px;
+    background: #fff6ea;
+}
+
+.turn-badge {
+    justify-self: end;
+    padding: 8px 10px;
+    border-radius: 999px;
+    color: #fff;
+    background: #d68409;
+}
+
+.game-layout {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 170px minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.game-card,
+.stat {
+    box-sizing: border-box;
+    border: 2px solid #4b3a2c;
+    border-radius: 20px;
+    background: #fce4ce;
+    box-shadow: 5px 5px 0 rgb(170 125 74 / 18%);
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.step-number {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 2px solid #d68409;
+    border-radius: 50%;
+    color: #d68409;
+    background: #fff6ea;
+}
+
+.game-card h2 {
+    margin: 0;
+    color: #d68409;
+    font-size: 1.65em;
 }
 
 #inp {
     box-sizing: border-box;
-    border-width: 3px;
+    flex: 1;
+    min-width: 0;
+    border-width: 2px;
     border-style:solid;
     border-color: rgb(221, 174, 112);
     background-color: #fff6ea;
-    padding: 5px;
-    border-radius: 20px;
-    width: 75%;
-
-    font-size: 1.1em;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 1.25em;
     font-family: "Patrick Hand", cursive;
-    
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.word-entry {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+#player label {
+    color: #725e4b;
+    font-size: 1.05em;
+}
+
+.entry-tip {
+    margin: 14px 0 0;
+    color: #96785a;
+    font-size: 0.95em;
+}
+
+#inp:focus {
+    outline: none;
+    border-color: #f3a333;
+    box-shadow: 0 0 0 4px rgb(243 162 51 / 22%);
+    transform: translateY(-1px);
 }
 button {
-    border-width: 3px;
+    border-width: 2px;
     border-style:solid;
-    border-color: #ffdbab;
+    border-color: #4b3a2c;
     color: #ffffff;
     background-color: #ffa530;
-    padding: 5px;
+    padding: 10px 16px;
     border-radius: 10px;
-    width: 25%;
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    font-size: 2em;
+    min-width: 82px;
+    font-size: 1.35em;
     font-family: "Patrick Hand", cursive;
+    cursor: pointer;
+    transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 button:hover {
     background-color: #fcb277;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 0 rgb(163 94 24 / 20%);
 }
 button:active {
     background-color: #e7883a;
+    transform: translateY(1px) scale(0.98);
+    box-shadow: none;
 }
 #player {
     position: relative;
-    box-sizing: border-box;
-    border-color: black;
-    border-width: 3px;
-    margin: 0;
-    width: 100%;
     min-height: 220px;
-    border-style: solid;
-    padding: 10px;
-    border-radius: 20px;
-    background-color: #fce4ce;
+    padding: 22px;
+    animation: rise-in 550ms 80ms cubic-bezier(0.2, 0.75, 0.3, 1) backwards;
 }
 #comp {
     position: relative;
-    box-sizing: border-box;
-    border-color: black;
-    border-width: 3px;
-    margin: 0;
-    width: 100%;
     min-height: 220px;
-    border-style: solid;
-    padding: 10px;
-    border-radius: 20px;
+    padding: 22px;
     background-color: #ff932e;
-    
+    animation: rise-in 550ms 240ms cubic-bezier(0.2, 0.75, 0.3, 1) backwards;
 }
 #stats {
     display: grid;
     align-content: center;
-    gap: 16px;
 }
 .stat {
-    border: 3px solid #d68409;
-    border-radius: 20px;
-    padding: 14px 10px;
+    min-height: 220px;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: 18px 10px;
     background-color: #fff6ea;
     text-align: center;
+    animation: rise-in 550ms 160ms cubic-bezier(0.2, 0.75, 0.3, 1) backwards;
+}
+#player,
+#comp,
+.stat {
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+@media (hover: hover) {
+    #player:hover,
+    #comp:hover,
+    .stat:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgb(91 56 24 / 10%);
+    }
 }
 .stat h3 {
     margin: 0;
     font-size: 1.4em;
+}
+.stat-label {
+    margin: 0 0 4px;
+    color: #d68409;
+    font-size: 1.2em;
 }
 .stat p {
     margin: 6px 0 0;
@@ -173,55 +280,127 @@ button:active {
 #comp h3 {
     color:#fce4ce;
 }
+.game-card#comp .card-heading .step-number {
+    border-color: #fce4ce;
+    color: #fce4ce;
+    background: transparent;
+}
+.game-card#comp .card-heading h2 {
+    color: #fff6ea;
+}
+.answer-box {
+    min-height: 92px;
+    box-sizing: border-box;
+    display: grid;
+    align-content: center;
+    border: 2px solid rgb(255 246 234 / 55%);
+    border-radius: 14px;
+    background: rgb(130 62 10 / 10%);
+    text-align: center;
+}
+.answer-label {
+    margin: 0;
+    color: #ffd190;
+    font-size: 0.95em;
+}
 #res {
-    color:#fce4ce;
-    padding: 0 10px;
-    font-size: 1.2em;
+    color:#fff6ea;
+    margin: 4px 10px 8px;
+    font-size: 1.15em;
+}
+#res.result-change {
+    animation: result-change 320ms cubic-bezier(0.2, 0.75, 0.3, 1);
 }
 #computer-word {
+    display: inline-block;
     color: #fff6ea;
     font-size: 1.6em;
     overflow-wrap: anywhere;
+    transition: color 180ms ease, transform 180ms ease;
 }
 #computer-word:hover {
     color: #ffffff;
+    transform: translateX(3px);
+}
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes result-change {
+    from {
+        opacity: 0.35;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @media (max-width: 800px) {
     body {
-        grid-template-columns: 1fr;
         padding: 16px;
+    }
+
+    .game-header {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .back-link,
+    .turn-badge {
+        justify-self: center;
+    }
+
+    .game-layout {
+        grid-template-columns: 1fr;
     }
 
     #stats {
         grid-template-columns: 1fr;
     }
 
-    h1 {
-        font-size: clamp(2.5em, 10vw, 4.5em);
+    .stat {
+        min-height: 150px;
+    }
+
+    .game-header h1 {
+        font-size: clamp(2.4em, 12vw, 3.5em);
     }
 }
 @media (prefers-reduced-motion: reduce) {
-    #score.score-pop,
-    #score-gain.score-gain-active {
-        animation: none;
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }
 #ipucu {
     position: absolute;
-    bottom: 10px;
-    left: 10px;
-    right: 10px;
+    bottom: 12px;
+    left: 16px;
+    right: 16px;
     color:#ffd190;
     margin: 0;
+    font-size: 0.92em;
     overflow-wrap: anywhere;
 }
 h4 {
-
-    bottom: 10px;
-    left: 10px;
-    right: 10px;
-    color:#818181;
-    margin: 0;
+    max-width: 140px;
+    color:#96785a;
+    margin: 8px 0 0;
+    font-size: 0.95em;
+    line-height: 1.25;
     overflow-wrap: anywhere;
 }

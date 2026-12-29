@@ -3,34 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kelime Oyunu</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="menustyle.css">
+    <meta name="theme-color" content="#f7eee2">
+    <title>Kelime Düellosu</title>
 </head>
 <body>
-    <h1>Metin Giriniz</h1>
-    <div id="player">
-        <h3>Kelime Giriniz:</h3>
-        <input id="inp">
-        <button type="button" onclick="whenClick()">Gir!</button>
-    </div>
-    <div id="stats" aria-label="Oyun istatistikleri">
-        <div class="stat">
-            <h3>Puan</h3>
-            <div class="score-value">
-                <p id="score">0</p>
-                <span id="score-gain" aria-hidden="true"></span>
-            </div/>
-            <h4>Yakın anlamlı sözcükler daha fazla puan verir!</h4>
-        </div>
-    </div>
-    <div id="comp">
-        <h3>Bilgisayarın Cevabı:</h3>
-        <p id="res"></p>   
-        <p id="ipucu">İpucu: Bilgisayarın kelimesinin üzerine tıklayarak Türk Dil Kurumunda arayabilirsin!</p>
-    </div>
-    <script src="script.js"></script>
+    <main class="menu">
+        <header class="hero">
+            <p class="eyebrow">Yapay Zeka Destekli Kelime Yarışı</p>
+            <h1>Daha başlık <span>BULAMADIM</span></h1>
+            <p class="intro">Bir kelimeyle karşılık ver, yapay zekadan yeni bir kelime al, ve kelime dağarcığını geliştir!</p>
+        </header>
+
+        <section class="game-card" aria-labelledby="game-title">
+            <div class="game-card__icon" aria-hidden="true">Aa</div>
+            <div class="game-card__content">
+                <p class="section-label">Haydi Oyna!</p>
+                <h2 id="game-title">Kelimeyi yakala, puanı kazan!</h2>
+                <p>Oyuna bir kelime gir. Bilgisayar anlam bakımından yakın bir karşılık üretir, sen de puanını yükseltmek için yeni kelimelerle devam edersin.</p>
+            </div>
+            <button type="button" onclick="location.href='oyun.html'">
+                <span>Yapay Zeka ile Oyna</span>
+                <span aria-hidden="true">→</span>
+            </button>
+        </section>
+
+        <section class="features" aria-label="Oyun özellikleri">
+            <article>
+                <span class="feature-icon" aria-hidden="true">✦</span>
+                <h3>Anlamına Göre Oyna</h3>
+                <p>Yakın anlamlı kelimeler daha yüksek puan kazandırır.</p>
+            </article>
+            <article>
+                <span class="feature-icon" aria-hidden="true">↻</span>
+                <h3>Kelime Zinciri</h3>
+                <p>Bilgisayarın verdiği kelimeyle oyunu sürdürebilirsin.</p>
+            </article>
+            <article>
+                <span class="feature-icon" aria-hidden="true">Aa</span>
+                <h3>Kelime Hazineni Genişlet</h3>
+                <p>Yeni sözcükler keşfederek dil becerilerini geliştir.</p>
+            </article>
+        </section>
+
+        <section class="how-to" aria-labelledby="how-title">
+            <h2 id="how-title">Nasıl Oynanır?</h2>
+            <ol>
+                <li><span>1</span><p><strong>Bir kelime gir.</strong><br>En az üç harfli bir Türkçe kelime yaz.</p></li>
+                <li><span>2</span><p><strong>Benzer kelimeyi karşıla.</strong><br>Yapay zeka sana anlamca yakın bir kelime verir.</p></li>
+                <li><span>3</span><p><strong>Puanını yükselt.</strong><br>Daha yakın eşleşmelerle daha fazla puan kazan.</p></li>
+            </ol>
+        </section>
+    </main>
 </body>
 </html>

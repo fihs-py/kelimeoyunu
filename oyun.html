@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelime Oyunu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="game-header">
+        <a class="back-link" href="index.html" aria-label="Ana menüye dön">← Menü</a>
+        <div>
+            <p class="eyebrow">BAŞLIK YOK BAKMA BURAYAĞGĞHĞH</p>
+            <h1>Kelime Sırası Sende</h1>
+        </div>
+        <span class="turn-badge" aria-label="Senin turun">Senin Turun</span>
+    </header>
+
+    <main class="game-layout">
+        <section id="player" class="game-card" aria-labelledby="player-title">
+            <div class="card-heading">
+                <span class="step-number" aria-hidden="true">1</span>
+                <h2 id="player-title">Kelime Gir</h2>
+            </div>
+            <label for="inp">Anlamca güçlü bir Türkçe kelime yaz</label>
+            <div class="word-entry">
+                <input id="inp" autocomplete="off" maxlength="80" placeholder="Örneğin: dostluk">
+                <button type="button" onclick="whenClick()">Gir</button>
+            </div>
+            <p class="entry-tip">En az 3 harfli ve daha önce kullanılmamış bir kelime seç.</p>
+        </section>
+
+        <section id="stats" aria-label="Oyun istatistikleri">
+            <div class="stat">
+                <p class="stat-label">Puan</p>
+                <div class="score-value">
+                    <p id="score">0</p>
+                    <span id="score-gain" aria-hidden="true"></span>
+                </div>
+                <h4>Yakın anlamlı kelimeler daha fazla puan kazandırır</h4>
+            </div>
+        </section>
+
+        <section id="comp" class="game-card" aria-labelledby="comp-title">
+            <div class="card-heading">
+                <span class="step-number" aria-hidden="true">2</span>
+                <h2 id="comp-title">Yapay Zeka Yanıtlıyor</h2>
+            </div>
+            <div class="answer-box">
+                <p class="answer-label">Bilgisayarın cevabı</p>
+                <p id="res">İlk kelimeni bekliyor...</p>
+            </div>
+            <p id="ipucu">Cevaba tıklayarak kelimenin anlamını TDK sözlüğünde öğrenebilirsin.</p>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
